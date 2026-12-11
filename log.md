@@ -104,5 +104,11 @@ A survey of open problems preceded the choice of PC-5403. One- and two-step prog
 
 ## 2026-12-11
 
-- The machine restarted during the night. The sixth-step search and the screen stopped at 02:35 and were resumed at 09:50 from their saved state.
+- The machine restarted during the night. The sixth-step search and the screen stopped at 02:35 and were resumed at 09:45 from their saved state.
 - The scripts now find `verify_certificate.py` one level above `code/` as well (it was looked for only beside the scripts).
+- The automatic check of the submission failed (09:32 UTC): the problem's checking program reads `submission/certificate.json` in its own format, and the package had only `certificates/` in ours.
+- The contributor obtained access to the problem package. The format rules were read there; the checking program was read, not copied.
+- `code/make_submission.py` converts the four-block 185/1212 certificate: multipliers times their common denominator (s = 195397077654432, c = 29825461523160, c/s = 185/1212); `mono` → `entropy`, `cmi` → `mutual`, `copy_id` → `exchange`. A `copy_ci` row is minus a conditional mutual information, so with a negative multiplier it becomes a `mutual` term and with a positive one an `independence` term plus two `mutual` terms (chain rule). Result: 16 `entropy`, 10,125 `mutual`, 24 `independence`, 484 `exchange` terms; 371,308 bytes; integers of at most 15 digits.
+- `code/check_submission.py` (separate code) accepts it with bound 185/1212; 57 tests pass, among them the conversions of the 19/124 and 11/72 certificates and rejected malformed files. A third re-expansion written in the main session gives the same s and c.
+- The problem's checking program, run locally on `submission/`, accepts it: valid, milestone L3, exact objective 185/1212, improves the record (`check_output.txt`). The copy used has the git blob id of the file in the problem package. It was run on Windows through `code/run_official_check.py`, which only defines two POSIX-only file-open flags that Windows lacks.
+- Controls with the same program: the package as first published gives the message of the automatic check; the converted 19/124 certificate gives L2 (equals the record); the converted 11/72 certificate gives L3; the 185/1212 file with one weight changed is rejected.

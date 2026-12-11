@@ -54,6 +54,15 @@ Output (23 s on the machine below):
 
 The certificate format is specified in `certificates/FORMAT.md`; `proof.md` gives the argument.
 
+**Official checker format.** `submission/certificate.json` is the same certificate in the format read by the problem's checking program: four blocks, 10,649 integer-weighted terms, 371,308 bytes. `code/make_submission.py` produces it from the file above and `code/check_submission.py`, written separately from the format rules, re-expands it:
+
+    python code/make_submission.py certificates/cert_185-1212_shannon-copy.json submission/certificate.json
+    python code/check_submission.py submission
+
+    VALID  bound = 185/1212 (0.152640264026)  strictly below record 19/124: YES  [4 blocks, 10649 terms, 371308 bytes]
+
+The checking program itself is in the problem package and is not copied here. Run locally on `submission/`, it prints the verdict in `check_output.txt`: valid, milestone L3, exact objective 185/1212.
+
 **Second check.** `review/independent_check.py` was written by a separate AI agent from `proof.md` and `certificates/FORMAT.md` alone, without reading `verify_certificate.py`. It derives the four programs and every admissible row itself, checks the identity and the feasible point exactly (all 271,664 rows of the four blocks), and rejects altered certificates. `review/numerical_check.py` builds the 12-variable distributions explicitly from 38 laws of four binary variables and evaluates every row of the certificate on them: the equalities vanish and the inequalities hold, to 1e-14. The same agent checked the 11/72 certificates before. Outputs are in `review/`.
 
 ## Searches
@@ -86,6 +95,8 @@ These are floating-point findings, except the catalogue check, which is exact (`
 | `certificates/cert_11-72_*.json` | Steps 1–5 (11/72), both forms |
 | `certificates/cert_19-124_*.json` | Chang's program, both forms (his certificates are not public) |
 | `certificates/FORMAT.md` | Specification of the certificate files |
+| `submission/certificate.json` | Main certificate in the format of the problem's checking program |
+| `check_output.txt` | Output of the problem's checking program on `submission/` (local run) |
 | `code/` | LP construction, exact certificates, searches, tests (`code/README.md`) |
 | `data/` | All fifth- and sixth-step values; table of the searches |
 | `log.md` | Work log |

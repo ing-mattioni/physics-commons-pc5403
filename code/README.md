@@ -14,6 +14,10 @@ Python 3.12. `pip install -r requirements.txt` (NumPy, SciPy, highspy, python-fl
 | `archive_search.py` | Iterated local search over programs with at most 10 variables |
 | `cutpool.py`, `greedy_pool.py` | Cut pool on the base, J(Q), greedy over many candidate programs |
 | `screen_cuts.py` | Resumable screen: which programs cut off the optimum of a seed program (default: the six-step program) |
+| `make_submission.py` | Four-block certificate → `../submission/certificate.json`, the format of the problem's checking program (standard library only) |
+| `check_submission.py` | Separate checker of that file, written from the format rules (standard library only) |
+| `test_submission.py` | Tests of the two (`python -m pytest test_submission.py`) |
+| `run_official_check.py` | Runs the problem's checking program (not included) unchanged on Windows: `python -I run_official_check.py <check.py> ../submission` |
 | `catalogue_check.py` | Checks a base point against the DFZ and Csirmaz 2013 lists (sources not included) |
 | `tests/test_copylp.py` | Tests (`python -m pytest tests`) |
 

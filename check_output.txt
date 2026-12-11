@@ -1,0 +1,1 @@
+{"valid": true, "level": "A", "milestone": "L3", "score": 0.15264026402640263, "objective": 0.15264026402640263, "exact_objective": "185/1212", "improves_record": true, "message": "Certified M <= 185/1212."}
