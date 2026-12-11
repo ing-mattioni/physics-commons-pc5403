@@ -1,0 +1,74 @@
+program: first 6 rows of the proof.md section 3 table
+derived programs (FORMAT numbering) and comparison with the written-out table of proof.md section 3:
+    block 0 tau=[0, 1, 2, 3]: [([1, 3], [0, 2]), ([2, 3], [0, 1, 5]), ([1], [0, 2, 4, 5, 6]), ([1], [2, 4, 5, 6, 8]), ([0], [1, 2, 6, 8, 9]), ([0], [1, 2, 6, 8, 9, 10])]
+        images numbered: r->4, s->5, t->6, u->7, v->8, w->9, x->10, y->11;  equals written table: True
+    block 1 tau=[1, 0, 2, 3]: [([0, 3], [1, 2]), ([2, 3], [0, 1, 5]), ([0], [1, 2, 4, 5, 6]), ([0], [2, 4, 5, 6, 8]), ([1], [0, 2, 6, 8, 9]), ([1], [0, 2, 6, 8, 9, 10])]
+        images numbered: r->4, s->5, t->6, u->7, v->8, w->9, x->10, y->11;  equals written table: True
+    block 2 tau=[0, 1, 3, 2]: [([1, 2], [0, 3]), ([2, 3], [0, 1, 5]), ([1], [0, 3, 4, 5, 7]), ([1], [3, 4, 5, 7, 8]), ([0], [1, 3, 7, 8, 9]), ([0], [1, 3, 7, 8, 9, 10])]
+        images numbered: r->4, s->5, t->7, u->6, v->8, w->9, x->10, y->11;  equals written table: True
+    block 3 tau=[1, 0, 3, 2]: [([0, 2], [1, 3]), ([2, 3], [0, 1, 5]), ([0], [1, 3, 4, 5, 7]), ([0], [3, 4, 5, 7, 8]), ([1], [0, 3, 7, 8, 9]), ([1], [0, 3, 7, 8, 9, 10])]
+        images numbered: r->4, s->5, t->7, u->6, v->8, w->9, x->10, y->11;  equals written table: True
+[main 4-block certificate] PASS  (4.39 s)
+    format: v2
+    bound: 185/1212
+    admissible_rows_per_block (Shannon, copy, sym): [(67596, 320, 0), (67596, 320, 0), (67596, 320, 0), (67596, 320, 0)]
+    row_counts: {'mono': 16, 'cmi': 9705, 'copy_ci': 436, 'copy_id': 484}
+    ignored_descriptor_fields: 0
+    nonzero_coords_in_sum: 11
+    primal_minus_Ing: 185/1212
+    primal_rows_checked: 271664
+[one-block sym certificate] PASS  (1.23 s)
+    format: v1
+    bound: 185/1212
+    admissible_rows_per_block (Shannon, copy, sym): [(67596, 320, 64)]
+    row_counts: {'mono': 4, 'cmi': 2427, 'copy_ci': 109, 'copy_id': 121, 'sym': 6}
+    ignored_descriptor_fields: 0
+    nonzero_coords_in_sum: 11
+    primal_minus_Ing: 185/1212
+    primal_rows_checked: 67980
+[averaging over G of the one-block form] (2.60 s)
+    sym_rows_cancel: True
+    mapped_rows_not_admissible: 0
+    averaged_identity_holds: True
+    avg_equals_main_file: True
+    n_forms_avg: 10641
+    n_forms_main: 10641
+    n_forms_differ: 0
+negative controls (main certificate):
+  (a: one copy_ci multiplier + 1e-6) checker says REJECT; failing checks: identity[1]  (1.50 s)
+       identity: 4 coordinates differ, e.g. (0, 1862): 1/1000000, (0, 2047): -1/1000000, (0, 3910): -1/1000000, (0, 4095): 1/1000000
+  (a': one cmi multiplier doubled) checker says REJECT; failing checks: identity[1]  (1.59 s)
+       identity: 4 coordinates differ, e.g. (0, 52): -243118716373/48849269413608, (0, 53): 243118716373/48849269413608, (0, 54): 243118716373/48849269413608, (0, 55): -243118716373/48849
+  (b: cmi multiplier negated, identity repaired by the same form (i,j swapped) with +2m) checker says REJECT; failing checks: sign_math[1], sign_format[1]  (1.78 s)
+       sign_math: entry 16: Shannon-only row with m = -243118716373/48849269413608
+       sign_format: entry 16: cmi row with m = -243118716373/48849269413608
+  (b': cmi multiplier negated, not repaired) checker says REJECT; failing checks: sign_math[1], sign_format[1], identity[1]  (1.86 s)
+       sign_math: entry 16: Shannon-only row with m = -243118716373/48849269413608
+       sign_format: entry 16: cmi row with m = -243118716373/48849269413608
+       identity: 4 coordinates differ, e.g. (0, 52): 243118716373/24424634706804, (0, 53): -243118716373/24424634706804, (0, 54): -243118716373/24424634706804, (0, 55): 243118716373/24424
+  (c: bound 19/125 (with primal check)) checker says REJECT; failing checks: identity[1], primal[1]  (4.53 s)
+       identity: 1 coordinates differ, e.g. 15: 97/151500
+       primal: -Ing = 185/1212 != bound 19/125
+  (c: bound 11/72 (with primal check)) checker says REJECT; failing checks: identity[1], primal[1]  (4.42 s)
+       identity: 1 coordinates differ, e.g. 15: -1/7272
+       primal: -Ing = 185/1212 != bound 11/72
+  (d1: step 0, Sp=[4], U=[1,6] (6 created at step 1), m = 0) checker says REJECT; failing checks: descriptor[1]  (1.75 s)
+       descriptor: entry 10641: copy_ci: U not a subset of W_step minus Y_step: {"m": "0", "row": {"type": "copy_ci", "step": 0, "Sp": [4], "U": [1, 6], "block": 0}}
+       form-only membership: NOT IN admissible set; form = {87: 1, 21: -1, 71: -1, 5: 1}
+  (d2: step 0, Sp=[4], U=[5] (5 created at the same step), m = 0) checker says REJECT; failing checks: descriptor[1]  (1.08 s)
+       descriptor: entry 10641: copy_ci: U not a subset of W_step minus Y_step: {"m": "0", "row": {"type": "copy_ci", "step": 0, "Sp": [4], "U": [5], "block": 0}}
+       form-only membership: NOT IN admissible set; form = {53: 1, 21: -1, 37: -1, 5: 1}
+  (d3: step 2, Sp=[8], U=[9] (9 created at step 3), m = 0) checker says REJECT; failing checks: descriptor[1]  (1.27 s)
+       descriptor: entry 10641: copy_ci: U not a subset of W_step minus Y_step: {"m": "0", "row": {"type": "copy_ci", "step": 2, "Sp": [8], "U": [9], "block": 0}}
+       form-only membership: NOT IN admissible set; form = {885: 1, 373: -1, 629: -1, 117: 1}
+  (d4: step 4, Sp=[10], U=[11] (11 = y created at step 5), m = 0) checker says REJECT; failing checks: descriptor[1]  (1.46 s)
+       descriptor: entry 10641: copy_ci: U not a subset of W_step minus Y_step: {"m": "0", "row": {"type": "copy_ci", "step": 4, "Sp": [10], "U": [11], "block": 0}}
+       form-only membership: NOT IN admissible set; form = {3910: 1, 1862: -1, 2886: -1, 838: 1}
+  (d5: step 2, Sp=[8], U=[0,1] (0 = A lies in Y_2), m = 0) checker says REJECT; failing checks: descriptor[1]  (1.28 s)
+       descriptor: entry 10641: copy_ci: U not a subset of W_step minus Y_step: {"m": "0", "row": {"type": "copy_ci", "step": 2, "Sp": [8], "U": [0, 1], "block": 0}}
+       form-only membership: IN admissible set; form = {375: 1, 373: -1, 119: -1, 117: 1}
+  (d6: step 4, Sp=[10], U=[2] (2 = C lies in Y_4; form is zero), m = 0) checker says REJECT; failing checks: descriptor[1]  (1.55 s)
+       descriptor: entry 10641: copy_ci: U not a subset of W_step minus Y_step: {"m": "0", "row": {"type": "copy_ci", "step": 4, "Sp": [10], "U": [2], "block": 0}}
+       form-only membership: IN admissible set; form = {}
+  (d7 (legal control): step 5, Sp=[11], U=[0] (I(y;A|Y_5)=0), m = 0) checker says ACCEPT; failing checks: none  (1.21 s)
+       form-only membership: IN admissible set; form = {3911: 1, 3910: -1, 1863: -1, 1862: 1}
